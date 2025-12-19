@@ -32,7 +32,18 @@ version: 0.1.0
 webroot: webroot
 `;
 
-export const generateViteConfig = ({ hasReact = false, hasRemotion = false } = {}) => `
+export const generateViteConfig = ({ hasReact = false, hasRemotion = false } = {}) => {
+  const includeDeps = [];
+  if (hasReact) {
+    includeDeps.push("'react'", "'react-dom'", "'react/jsx-runtime'");
+  }
+  if (hasRemotion) {
+    includeDeps.push("'remotion'", "'@remotion/player'");
+  }
+  const includeLine =
+    includeDeps.length > 0 ? `    include: [${includeDeps.join(', ')}]\n  ` : '';
+
+  return `
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
@@ -89,10 +100,10 @@ export default defineConfig({
     "process.env.REMOTION_ENV": JSON.stringify("production"),
   },
   optimizeDeps: {
-    include: [${hasReact ? "'react', 'react-dom', 'react/jsx-runtime'" : ""}, ${hasRemotion ? "'remotion', '@remotion/player'" : ""}]
-  }
+${includeLine}}
 });
 `;
+};
 
 export const tsConfig = JSON.stringify({
   "compilerOptions": {
