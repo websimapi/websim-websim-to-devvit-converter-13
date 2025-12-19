@@ -117,7 +117,7 @@ export class WebSimDetector {
     console.log(`[Detector] WebSim APIs detected:`, detectedAPIs);
     console.log(`[Detector] Injecting Devvit bridge into ${filename}`);
 
-    const bridgeScript = `<script type="module" src="./devvit-bridge-client.js"></script`;
+    const bridgeScript = `<script type="module" src="./devvit-bridge-client.js"></script>`;
 
     if (html.includes('<head>')) {
       html = html.replace('<head>', `<head>\n    ${bridgeScript}`);

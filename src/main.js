@@ -9,6 +9,9 @@ import {
 import { generateDevvitZip } from './generator.js';
 import JSZip from 'jszip';
 
+// Helper to sanitize filenames in download
+const cleanFilename = (name) => name.replace(/[^a-z0-9._-]/gi, '_');
+
 // Simple file save helper to avoid dependency issues
 const saveAs = (blob, filename) => {
     const url = URL.createObjectURL(blob);
@@ -223,7 +226,7 @@ btnDownload.addEventListener('click', async () => {
         const result = await generateDevvitZip(currentProjectMeta, finalAssets, includeReadme);
 
         // Trigger Download
-        saveAs(result.blob, result.filename);
+        saveAs(result.blob, cleanFilename(result.filename));
 
     } catch (err) {
         alert("Error generating download: " + err.message);

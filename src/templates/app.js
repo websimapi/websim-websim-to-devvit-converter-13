@@ -88,6 +88,8 @@ Devvit.addCustomPostType({
 
     channel.subscribe();
 
+    ${onMessageHandler}
+
     return (
       <vstack height="100%" width="100%" alignment="center middle">
         <webview
