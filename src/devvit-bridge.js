@@ -68,7 +68,7 @@ window.getUserAvatar = async function(username) {
     return result.data || result;
   } catch(e) {
     console.warn('[Devvit Bridge] Failed to get avatar:', e);
-    return 'data:image/svg+xml,%3Csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\"%3E%3Ccircle cx=\"50\" cy=\"50\" r=\"50\" fill=\"%233b82f6\"/%3E%3Ctext x=\"50\" y=\"50\" text-anchor=\"middle\" dy=\".3em\" fill=\"white\" font-size=\"40\" font-family=\"Arial\"%3E?%3C/text%3E%3C/svg%3E';
+    return \`data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Ccircle cx="50" cy="50" r="50" fill="%233b82f6"/%3E%3Ctext x="50" y="50" text-anchor="middle" dy=".3em" fill="white" font-size="40" font-family="Arial"%3E?%3C/text%3E%3C/svg%3E\`;
   }
 };
 
